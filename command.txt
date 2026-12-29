@@ -1,0 +1,62 @@
+
+
+1) MySQL Workbench
+- Start MySQL Server.
+- Connect as MySQL root/admin.
+- Open Smart_Canteen_Final_Schema.sql (or the project's database\schema.sql).
+- Execute the complete script.
+- Example DB user password in the SQL: CanteenDB26SecureX9
+- If you change it in SQL, use the same password in .env.
+
+2) PowerShell - project environment
+cd D:\smart-canteen
+py -3.15 --version 
+py -3.15 -m venv venv 
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\venv\Scripts\Activate.ps1
+python --version
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+If the venv already exists, do not create it again; just activate it:
+cd D:\smart-canteen-final
+.\venv\Scripts\Activate.ps1
+
+3) Configure environment
+
+Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+
+Open .env and set:
+SECRET_KEY=PASTE_THE_GENERATED_SECRET_HERE     #it creats secret key just copy and paste it .env at this line SECRET_KEY=
+
+DATABASE_URL=mysql+pymysql://canteen_user:CanteenDB26SecureX9@127.0.0.1:3306/smart_canteen_final_db?charset=utf8mb4
+
+Keep .env private. If your SQL password contains URL-reserved characters, URL-encode the password in DATABASE_URL.
+
+4) Test database connection
+python -c "from backend.database import engine; c=engine.connect(); print('MYSQL CONNECTED'); c.close()"
+
+--> it display connection with my sql CONNECTED sucessfully
+
+5) Create administrator
+python -m backend.create_admin
+
+--> admin username- master
+             email- master@gmail.com
+          password- master@123456789   #it dose not display in PowerShell just type it correctly
+  conform password- master@123456789   #it dose not display in PowerShell just type it correctly   
+
+
+6) Optional sample menu and inventory
+python -m database.seed_menu
+
+7) Start server
+python -m uvicorn backend.main:app --reload
+
+Open:
+http://127.0.0.1:8000
+http://127.0.0.1:8000/docs
+http://127.0.0.1:8000/api/health
+
+8) 
